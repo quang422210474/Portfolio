@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quang.Dev | Frontend Engineer Intern Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#514536",
+                        "surface-dim": "#dbdad9",
+                        "outline-variant": "#d6c3b0",
+                        "surface-tint": "#845400",
+                        "primary-container": "#e9a23b",
+                        "surface-container-low": "#f5f3f3",
+                        "surface-container-high": "#e9e8e7",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface": "#fbf9f8",
+                        "secondary-container": "#e2dfde",
+                        "inverse-primary": "#ffb959",
+                        "outline": "#847564",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary-fixed": "#e8e2d5",
+                        "surface-container": "#efeded",
+                        "surface-variant": "#e4e2e2",
+                        "tertiary": "#625e54",
+                        "on-error-container": "#93000a",
+                        "primary": "#845400",
+                        "on-primary-container": "#5f3b00",
+                        "on-background": "#1b1c1c",
+                        "on-tertiary-fixed-variant": "#4a473d",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary-fixed-dim": "#ffb959",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-primary-fixed": "#2a1800",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#b5b0a4",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#643f00",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-fixed-dim": "#ccc6ba",
+                        "background": "#fbf9f8",
+                        "inverse-surface": "#303031",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fbf9f8",
+                        "on-secondary-container": "#636262",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#ffddb6",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed": "#1e1b14",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e4e2e2",
+                        "secondary": "#5f5e5e",
+                        "on-tertiary-container": "#46433a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px",
+                        "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Be Vietnam Pro"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "label-code": ["JetBrains Mono"],
+                        "display": ["Be Vietnam Pro"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "label-code": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .skill-chip {
+            border-left: 2px solid #845400;
+            background-color: rgba(132, 84, 0, 0.05);
+        }
+        .timeline-thread {
+            position: relative;
+        }
+        .timeline-thread::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background-color: #845400;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E0E0E0;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/90 backdrop-blur-md text-primary docked full-width top-0 z-50 sticky border-b border-outline-variant">
+<nav class="max-w-container-max mx-auto px-margin-mobile md:px-gutter flex justify-between items-center h-16 w-full">
+<a class="font-headline-md text-headline-md font-bold text-primary" href="#">Quang.Dev</a>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="text-secondary hover:text-primary transition-colors font-label-caps text-label-caps" href="#about">About Us</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-caps text-label-caps" href="#cv">CV</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-caps text-label-caps" href="#products">My Product</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-caps text-label-caps" href="#contact">Contact</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded font-bold hover:opacity-90 active:scale-95 transition-all font-label-caps text-label-caps">Tuyển dụng tôi</button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="py-section-gap max-w-container-max mx-auto px-margin-mobile md:px-gutter" id="hero">
+<div class="flex flex-col md:flex-row items-center gap-stack-lg md:gap-gutter">
+<div class="flex-1 order-2 md:order-1">
+<span class="text-primary font-label-caps text-label-caps mb-stack-sm block">ĐANG TÌM KIẾM CƠ HỘI THỰC TẬP</span>
+<h1 class="font-display text-display text-on-surface mb-stack-md leading-tight">
+                    Thái Đăng Quang
+                </h1>
+<h2 class="font-headline-md text-headline-md text-on-surface-variant mb-stack-lg">
+                    Frontend Engineer Intern
+                </h2>
+<p class="font-body-lg text-body-lg text-secondary max-w-xl mb-stack-lg">
+                    Tạo ra các trải nghiệm kỹ thuật số chính xác, dễ tiếp cận và tối ưu với sự tập trung vào các công nghệ frontend hiện đại và các mô hình kiến trúc sạch.
+                </p>
+<div class="flex gap-stack-md">
+<a class="bg-primary text-on-primary px-8 py-4 rounded font-bold hover:brightness-90 transition-all" href="#products">Xem dự án</a>
+<a class="border-2 border-secondary text-secondary px-8 py-4 rounded font-bold hover:bg-secondary hover:text-surface transition-all" href="#contact">Liên hệ</a>
+</div>
+</div>
+<div class="flex-1 order-1 md:order-2 flex justify-center">
+<div class="relative w-64 h-64 md:w-80 md:h-80">
+<div class="absolute inset-0 border-4 border-primary-container rounded-full -m-4"></div>
+<img alt="Thái Đăng Quang Profile" class="w-full h-full object-cover rounded-full border-4 border-surface shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOTshFC1OvfjsZuB8W6RQpu9-NKv5NGOVfJ4zclmz5fv1cxMX5GVK50YAEqOr9_7vasBFzVR3-5KHhDmM_16X2GpxwWbEoaid6kUWpTgLV0v4O_NE2R3dIL5yl73hhLxR6teONQdr9W8pwMeqk0nrhN8MfBKso9_tSLIDmCr-wxW_5NOsXVsh0n1L8WffILizxmcin_0uIus2cOtJ3Dj1op8CNCXUKpi8g4guRzhte0W_67Jg896Y2GA6n0tbbv6D4HiRg2IU4MzQ"/>
+</div>
+</div>
+</div>
+</section>
+<!-- About Us Section (Career Objective) -->
+<section class="py-section-gap bg-surface-container-low" id="about">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="grid md:grid-cols-12 gap-gutter items-start">
+<div class="md:col-span-5">
+<h2 class="font-headline-lg text-headline-lg mb-stack-md">About Us</h2>
+<div class="w-16 h-1 bg-primary mb-stack-lg"></div>
+</div>
+<div class="md:col-span-7">
+<h3 class="font-headline-md text-headline-md mb-stack-md text-primary">Mục tiêu nghề nghiệp</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Là sinh viên năm cuối trường Cao đẳng Công nghệ Thông tin Việt Mỹ, em mong muốn được thực tập ở vị trí Lập trình viên Frontend để áp dụng những kiến thức đã học vào các dự án thực tế. Em là người chủ động, ham học hỏi và có mong muốn phát triển sự nghiệp vững chắc trong lĩnh vực phát triển phần mềm chuyên nghiệp.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- CV Section (Bento Grid Style) -->
+<section class="py-section-gap" id="cv">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="mb-section-gap text-center">
+<h2 class="font-headline-lg text-headline-lg mb-stack-sm">CV</h2>
+<h3 class="font-headline-md text-headline-md mb-stack-sm text-primary">Hồ sơ chuyên môn</h3>
+<p class="text-secondary">Tổng quan toàn diện về năng lực kỹ thuật và nền tảng học vấn</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Column 1: Personal & Skills -->
+<div class="space-y-gutter">
+<!-- Personal Information -->
+<div class="bg-surface-container-lowest p-stack-lg border border-outline-variant rounded-xl">
+<h3 class="font-headline-md text-headline-md mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+                            Thông tin cá nhân
+                        </h3>
+<ul class="space-y-stack-md text-on-surface-variant">
+<li class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span>21/11/2002</span>
+</li>
+<li class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-sm">male</span>
+<span>Nam</span>
+</li>
+<li class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-sm">call</span>
+<span>0907211102</span>
+</li>
+<li class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-sm">mail</span>
+<span>quangqz2832@gmail.com</span>
+</li>
+<li class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Âu Dương Lân P3, Q8, TP.HCM</span>
+</li>
+</ul>
+</div>
+<!-- Technical Skills -->
+<div class="bg-surface-container-lowest p-stack-lg border border-outline-variant rounded-xl">
+<h3 class="font-headline-md text-headline-md mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">code</span>
+                            Kỹ năng chuyên môn
+                        </h3>
+<div class="space-y-stack-lg">
+<div>
+<p class="font-label-caps text-label-caps text-secondary mb-stack-sm">NGÔN NGỮ LẬP TRÌNH</p>
+<div class="flex flex-wrap gap-2">
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">C#</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">C++</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">HTML</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">CSS</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">TypeScript</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">JavaScript</span>
+</div>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-secondary mb-stack-sm">KHUNG LÀM VIỆC</p>
+<div class="flex flex-wrap gap-2">
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">React (basic)</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">Bootstrap</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">Tailwind CSS</span>
+</div>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-secondary mb-stack-sm">CÔNG CỤ</p>
+<div class="flex flex-wrap gap-2">
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">Git</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">GitHub</span>
+<span class="skill-chip px-3 py-1 font-label-code text-label-code">VS Code</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2 & 3: Experience & Education -->
+<div class="md:col-span-2 space-y-gutter">
+<!-- Education -->
+<div class="bg-surface-container-lowest p-stack-lg border border-outline-variant rounded-xl">
+<h3 class="font-headline-md text-headline-md mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">school</span>
+                            Học vấn
+                        </h3>
+<div class="timeline-thread pl-8">
+<div class="relative mb-stack-md">
+<div class="absolute -left-8 top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface z-10"></div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-on-surface">Trường Cao đẳng Việt Mỹ</h4>
+<p class="text-on-surface-variant">Công nghệ thông tin - Ứng dụng phần mềm</p>
+</div>
+<span class="font-label-code text-secondary italic">2022 - 2025</span>
+</div>
+<div class="mt-stack-sm flex gap-stack-lg">
+<p class="text-sm"><span class="font-bold">GPA:</span> 7.8</p>
+<p class="text-sm"><span class="font-bold">Xếp loại:</span> Khá</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Extracurricular Activities -->
+<div class="bg-surface-container-lowest p-stack-lg border border-outline-variant rounded-xl">
+<h3 class="font-headline-md text-headline-md mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">groups</span>
+                            Hoạt động ngoại khóa
+                        </h3>
+<div class="timeline-thread pl-8">
+<div class="relative">
+<div class="absolute -left-8 top-1 w-4 h-4 bg-primary rounded-full border-4 border-surface z-10"></div>
+<div class="flex justify-between items-start mb-stack-md">
+<h4 class="font-bold text-on-surface">Câu lạc bộ IT</h4>
+<span class="font-label-code text-secondary italic">2023 - 2025</span>
+</div>
+<p class="font-label-caps text-label-caps text-secondary mb-stack-sm">MÔ TẢ QUÁ TRÌNH</p>
+<ul class="space-y-stack-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="text-primary mt-1">•</span>
+<span>Tham gia các buổi workshop về ReactJS và Phát triển Web.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-primary mt-1">•</span>
+<span>Cùng các thành viên khác thực hiện các dự án frontend nhỏ.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-primary mt-1">•</span>
+<span>Hỗ trợ thiết lập thiết bị kỹ thuật cho các buổi workshop và thuyết trình tại trường.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-primary mt-1">•</span>
+<span>Tìm lỗi và khắc phục các vấn đề frontend cơ bản trong HTML, CSS và JavaScript khi làm dự án nhóm.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- My Product Section -->
+<section class="py-section-gap bg-surface-container-high/50" id="products">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg">My Product</h2>
+<p class="text-secondary">Các dự án tiêu biểu và thử nghiệm cá nhân</p>
+</div>
+<div class="hidden md:block">
+<span class="font-label-caps text-label-caps text-primary cursor-pointer hover:underline">XEM TẤT CẢ TRÊN GITHUB →</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Project 1 -->
+<div class="project-card group relative bg-surface-container-lowest border border-outline-variant overflow-hidden rounded-xl transition-all duration-300 hover:shadow-lg">
+<div class="aspect-video w-full overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A clean, minimalist software dashboard interface displayed on a high-resolution laptop screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-QNyAkZ3YW1JaIk5XhLvSIQZvh-q2LUwcD8sq_pfTRyRrEfIrJ9N_7jNgiyd6DHGtyKUrw23R8k5JbrUFqdgOmmoevf9Pi9zapRemqtW5k08nOKSSDpvnf3e6iHqmq_mDrjGs5iVNNqc8f9ScgghXP1yLsyy_l76b7laiAuuoOFMqKvSErbbilEGG2YSi59t-Um-6a3hGhsWq9U77Oeeuaevd3NZJgrXvbNQGhFPfuu5dY6qxR5YJCfsMiL-6hzh6BW-JLYdbW94"/>
+<div class="project-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity flex items-center justify-center p-gutter">
+<a class="bg-surface text-primary px-6 py-2 rounded font-bold" href="#">Xem nguồn</a>
+</div>
+</div>
+<div class="p-stack-lg">
+<div class="flex gap-2 mb-stack-sm">
+<span class="skill-chip px-2 py-0.5 text-[10px] font-label-code">REACT</span>
+<span class="skill-chip px-2 py-0.5 text-[10px] font-label-code">TAILWIND</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-stack-sm">Kiến trúc Portfolio</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Một trang portfolio cá nhân hiệu năng cao xây dựng bằng React và Tailwind CSS, tập trung vào HTML ngữ nghĩa và typography linh hoạt.</p>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="project-card group relative bg-surface-container-lowest border border-outline-variant overflow-hidden rounded-xl transition-all duration-300 hover:shadow-lg">
+<div class="aspect-video w-full overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close up of a coder's workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXhXrKFr99YAiYEwTQYFOXS1odS0h51evkHMjKImUASN1_7JDHyPL_mWjImfSgwoGSGmWyB_zAxSdgK9DnRnyRZ8OLuF10MM3SuQK0qM9wQ2mXuqjJCa_pCp7Mq7S4TgJNirJ5Uxqzj03YI28HSm2WM0Dt3xNNnsqAnVziPL3izKz4_Y9uTGrq6RjOLn4H_dkYVegaZuq72MiccPewhwYVYfEd_nDlUOgmI9zgmCuXMZLJAWQIToCPNrU3LSX6J_jk_7zxwib92hY"/>
+<div class="project-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity flex items-center justify-center p-gutter">
+<a class="bg-surface text-primary px-6 py-2 rounded font-bold" href="#">Xem nguồn</a>
+</div>
+</div>
+<div class="p-stack-lg">
+<div class="flex gap-2 mb-stack-sm">
+<span class="skill-chip px-2 py-0.5 text-[10px] font-label-code">TYPESCRIPT</span>
+<span class="skill-chip px-2 py-0.5 text-[10px] font-label-code">NODE.JS</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-stack-sm">Điều phối Công việc</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Công cụ quản lý tác vụ viết bằng TypeScript được thiết kế để giúp sinh viên theo dõi các cột mốc dự án và mục tiêu kỹ thuật.</p>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="project-card group relative bg-surface-container-lowest border border-outline-variant overflow-hidden rounded-xl transition-all duration-300 hover:shadow-lg">
+<div class="aspect-video w-full overflow-hidden bg-surface-dim">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An artistic representation of abstract geometric data patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWMVYc5RAhPPI_XwC_8nXXPAb6nRrj8hkXQaAZzEgeMJSRVrPucPsfywSI9Qia0XCfSraS9S_jStzMFgY53Mk4PFrW5MW-2eZi4OPgHvNbYnivEP1_HVfqNwubX5ILgP_tzZZBG8YO0pH9_XH_o3joEozWuRDdaW5FVShP8KE-IUorqxnXErcqH8SfyF3_-mQwc9U_qTxGf49er0dqeZ94cyUnd7abfjgz3yEX4lAWHZEKLP9h2espWI7icAO81SbCPWQaqzYdyZY"/>
+<div class="project-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity flex items-center justify-center p-gutter">
+<a class="bg-surface text-primary px-6 py-2 rounded font-bold" href="#">Xem nguồn</a>
+</div>
+</div>
+<div class="p-stack-lg">
+<div class="flex gap-2 mb-stack-sm">
+<span class="skill-chip px-2 py-0.5 text-[10px] font-label-code">JS</span>
+<span class="skill-chip px-2 py-0.5 text-[10px] font-label-code">CSS GRID</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-stack-sm">Bố cục Grid Canvas</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2">Khám phá các bố cục CSS Grid phức tạp để tạo ra các cấu trúc web linh hoạt, phản hồi mà không cần thư viện bên ngoài.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap" id="contact">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<h2 class="font-headline-lg text-headline-lg mb-section-gap">Contact</h2>
+<div class="grid md:grid-cols-2 gap-section-gap">
+<div>
+<h3 class="font-headline-md text-headline-md mb-stack-md text-primary">Kết nối với tôi</h3>
+<p class="text-body-lg text-on-surface-variant mb-stack-lg">
+                        Tôi hiện đang tìm kiếm các cơ hội thực tập nơi tôi có thể đóng góp vào các dự án ý nghĩa và học hỏi từ các chuyên gia.
+                    </p>
+<div class="space-y-stack-md mb-stack-lg">
+<div class="flex items-center gap-stack-md p-stack-md border border-outline-variant rounded-lg">
+<div class="bg-primary-container/20 p-2 rounded text-primary">
+<span class="material-symbols-outlined">alternate_email</span>
+</div>
+<div>
+<p class="text-xs font-label-caps text-secondary">EMAIL</p>
+<p class="font-bold">quangqz2832@gmail.com</p>
+</div>
+</div>
+<div class="flex items-center gap-stack-md p-stack-md border border-outline-variant rounded-lg">
+<div class="bg-primary-container/20 p-2 rounded text-primary">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="text-xs font-label-caps text-secondary">SỐ ĐIỆN THOẠI</p>
+<p class="font-bold">0907211102</p>
+</div>
+</div>
+</div>
+<div class="flex gap-stack-md">
+<a class="w-12 h-12 flex items-center justify-center border-2 border-outline rounded-full hover:bg-primary hover:border-primary hover:text-white transition-all" href="#">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+</a>
+<a class="w-12 h-12 flex items-center justify-center border-2 border-outline rounded-full hover:bg-primary hover:border-primary hover:text-white transition-all" href="#">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+</div>
+</div>
+<div class="bg-surface-container-low p-stack-lg rounded-2xl border border-outline-variant">
+<form class="space-y-stack-lg">
+<div>
+<label class="block font-label-caps text-label-caps text-secondary mb-stack-sm">HỌ VÀ TÊN</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all p-2 text-on-surface" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-secondary mb-stack-sm">ĐỊA CHỈ EMAIL</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all p-2 text-on-surface" placeholder="john@example.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-secondary mb-stack-sm">TIN NHẮN</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all p-2 text-on-surface" placeholder="Tôi có thể giúp gì cho bạn?" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded hover:opacity-90 active:scale-95 transition-all" type="submit">
+                            GỬI TIN NHẮN
+                        </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest text-primary border-t border-outline-variant py-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter flex flex-col md:flex-row justify-between items-center gap-stack-md">
+<span class="font-headline-md text-headline-md text-primary font-bold">Quang.Dev</span>
+<p class="font-body-md text-body-md text-on-surface-variant text-center">© 2024 Thái Đăng Quang. Được xây dựng với sự tỉ mỉ.</p>
+<div class="flex gap-stack-lg">
+<a class="text-on-surface-variant hover:text-primary transition-all hover:translate-y-[-2px] font-label-caps text-label-caps" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-primary transition-all hover:translate-y-[-2px] font-label-caps text-label-caps" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-primary transition-all hover:translate-y-[-2px] font-label-caps text-label-caps" href="#">Email</a>
+</div>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+</body></html>
